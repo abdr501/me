@@ -3497,7 +3497,7 @@ const TABS={
  i:()=>{const all=JSON.stringify({...D,assets:0});const ks=Object.keys(D.assets);
   return `<button type="button" data-a="clean">حذف كل الصور غير المستخدمة</button><div style="height:10px"></div>`+ks.map(k=>{const a=D.assets[k],u=new RegExp('asset:'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\w\\-])').test(all);
   return `<div class="pnl-g">${/^image\//.test(a.type)?`<img src="${E(a.thumb||a.data)}" alt="">`:'<span>PDF</span>'}<div><b>${E(k)}</b><small>${(a.size/1024).toFixed(1)} KB · ${u?'مستخدمة':'غير مستخدمة'}</small>${u?'':`<button type="button" class="dng" data-a="rm" data-k="${E(k)}">حذف</button>`}</div></div>`}).join('')},
- e:()=>`${dirty()?'<p class="pnl-warn" style="color:#e0a030">⚠ تغييرات غير مصدّرة: ما زالت مسودة في هذا المتصفح فقط.</p>':''}<p>الحفظ التلقائي كمسودة في المتصفح مفعّل.</p><h4>تصدير الموقع</h4><div class="pnl-row" style="flex-wrap:wrap"><button type="button" data-a="xh">تصدير index.html (بلوحة التحكم)</button><button type="button" data-a="xp">تصدير index-publish.html (للنشر)</button></div><h4>البيانات</h4><div class="pnl-row" style="flex-wrap:wrap"><button type="button" data-a="jx">تصدير JSON</button><button type="button" data-a="ji">استيراد JSON</button><button type="button" data-a="rs">استعادة بيانات الملف الأصلية</button><button type="button" class="dng" data-a="dis">تجاهل المسودة</button></div>`
+ e:()=>`${dirty()?'<p class="pnl-warn" style="color:#e0a030">⚠ تغييرات غير مصدّرة: ما زالت مسودة في هذا المتصفح فقط.</p>':''}<p>الحفظ التلقائي كمسودة في المتصفح مفعّل.</p><h4>تصدير الموقع</h4><div class="pnl-row" style="flex-wrap:wrap"><button type="button" data-a="xh">تصدير admin.html (بلوحة التحكم)</button><button type="button" data-a="xp">تصدير index.html (للنشر)</button></div><h4>البيانات</h4><div class="pnl-row" style="flex-wrap:wrap"><button type="button" data-a="jx">تصدير JSON</button><button type="button" data-a="ji">استيراد JSON</button><button type="button" data-a="rs">استعادة بيانات الملف الأصلية</button><button type="button" class="dng" data-a="dis">تجاهل المسودة</button></div>`
 };
 const dr=document.createElement('aside');dr.className='pnl';dr.hidden=true;dr.dir='rtl';dr.setAttribute('data-rt','');
 dr.innerHTML='<div class="pnl-hd"><b>لوحة التحكم</b><span class="pnl-st"></span><button type="button" data-a="x">✕</button></div><div class="pnl-tabs">'+[['g','عام'],['p','المنشورات'],['j','المشاريع'],['m','الخريطة'],['n','الدفتر'],['a','الأرشيف'],['i','الصور'],['e','تصدير']].map(t=>`<button type="button" data-t="${t[0]}">${t[1]}</button>`).join('')+'</div><div class="pnl-body"></div>';
@@ -3587,7 +3587,7 @@ function build(publish){
  }
  return DT+s}
 function exportHtml(publish){
- try{const t=build(publish);dl(publish?'index-publish.html':'index.html',t,'text/html');base=snap();status(publish?'تم تصدير نسخة النشر ✓':'تم تصدير النسخة بلوحة التحكم ✓');if(tab==='e')show()}
+ try{const t=build(publish);dl(publish?'index.html':'admin.html',t,'text/html');base=snap();status(publish?'تم تصدير نسخة النشر ✓':'تم تصدير النسخة بلوحة التحكم ✓');if(tab==='e')show()}
  catch(x){alert('تعذّر التصدير: '+x.message)}}
 App.admin={show,toggle,save,KEY,build,exportHtml,dirty};
 hash();
